@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Application Sécurisée</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f4f4;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .navbar-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logout-btn, .home-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover, .home-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .dashboard-header {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-header h1 {
+            color: #dc3545;
+            margin-bottom: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #dc3545;
+            margin: 1rem 0;
+        }
+
+        .admin-panel {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .admin-panel h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #dc3545;
+            padding-bottom: 0.5rem;
+        }
+
+        .user-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .user-list li {
+            padding: 0.75rem;
+            background: #f8f9fa;
+            margin-bottom: 0.5rem;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .role-badge {
+            background: #dc3545;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.85rem;
+        }
+
+        .btn {
+            background: #dc3545;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-brand">
+         Espace Administrateur
+    </div>
+    <div class="navbar-user">
+        <span> Bonjour, <strong th:text="${username}">Admin</strong></span>
+        <a href="/home" class="home-btn"> Accueil</a>
+        <a href="/logout" class="logout-btn"> Déconnexion</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="dashboard-header">
+        <h1>Tableau de bord Administrateur</h1>
+        <p>Bienvenue dans l'espace d'administration. Vous avez un accès complet à toutes les fonctionnalités.</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3> Utilisateurs</h3>
+            <div class="stat-number">3</div>
+            <p>Utilisateurs actifs</p>
+        </div>
+        <div class="stat-card">
+            <h3> Sessions</h3>
+            <div class="stat-number">1</div>
+            <p>Sessions actives</p>
+        </div>
+        <div class="stat-card">
+            <h3> Sécurité</h3>
+            <div class="stat-number">100%</div>
+            <p>Niveau de sécurité</p>
+        </div>
+    </div>
+
+    <div class="admin-panel">
+        <h3> Gestion des utilisateurs</h3>
+        <ul class="user-list">
+            <li>
+                <span><strong>admin</strong> - Administrateur principal</span>
+                <span class="role-badge">ROLE_ADMIN</span>
+            </li>
+            <li>
+                <span><strong>manager</strong> - Chef d'équipe</span>
+                <span class="role-badge">ROLE_MANAGER</span>
+            </li>
+            <li>
+                <span><strong>user</strong> - Utilisateur standard</span>
+                <span class="role-badge">ROLE_USER</span>
+            </li>
+        </ul>
+        <button class="btn" onclick="alert('Fonctionnalité en développement')"> Ajouter un utilisateur</button>
+    </div>
+
+    <div class="admin-panel">
+        <h3>️ Configuration système</h3>
+        <p><strong>Version de l'application :</strong> 1.0.0</p>
+        <p><strong>Spring Security :</strong> Activé</p>
+        <p><strong>Mode d'authentification :</strong> En mémoire</p>
+        <p><strong>Session timeout :</strong> 30 minutes</p>
+    </div>
+
+    <div class="admin-panel">
+        <h3> Journal d'activité</h3>
+        <ul class="user-list">
+            <li>✓ Connexion réussie - admin - [[${#dates.format(#dates.createNow(), 'dd/MM/yyyy HH:mm:ss')}]]</li>
+            <li>✓ Accès au dashboard administrateur</li>
+            <li> Session sécurisée active</li>
+        </ul>
+    </div>
+</div>
+</body>
+</html>

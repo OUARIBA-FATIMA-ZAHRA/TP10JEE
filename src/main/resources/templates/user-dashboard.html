@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Application Sécurisée</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f4f4;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .navbar-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logout-btn, .home-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover, .home-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .dashboard-header {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-header h1 {
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #28a745;
+            margin-bottom: 1rem;
+        }
+
+        .activity-feed {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .activity-feed h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #28a745;
+            padding-bottom: 0.5rem;
+        }
+
+        .activity-list {
+            list-style: none;
+        }
+
+        .activity-list li {
+            padding: 0.75rem;
+            border-left: 3px solid #28a745;
+            margin-bottom: 0.5rem;
+            background: #f8f9fa;
+        }
+
+        .btn {
+            background: #28a745;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background: #218838;
+        }
+
+        .profile-info {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .profile-info h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .info-row {
+            display: flex;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .info-label {
+            font-weight: bold;
+            width: 150px;
+        }
+
+        .info-value {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-brand">
+         Espace Utilisateur
+    </div>
+    <div class="navbar-user">
+        <span> Bonjour, <strong th:text="${username}">Utilisateur</strong></span>
+        <a href="/home" class="home-btn"> Accueil</a>
+        <a href="/logout" class="logout-btn"> Déconnexion</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="dashboard-header">
+        <h1>Tableau de bord Utilisateur</h1>
+        <p>Bienvenue dans votre espace personnel. Accédez à vos données et fonctionnalités.</p>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">📄</div>
+            <h3>Mes Documents</h3>
+            <p>Accédez à tous vos documents et fichiers personnels.</p>
+            <button class="btn" onclick="alert('Fonctionnalité en développement')">Voir mes documents</button>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚙️</div>
+            <h3>Paramètres</h3>
+            <p>Personnalisez vos préférences et paramètres de compte.</p>
+            <button class="btn" onclick="alert('Fonctionnalité en développement')">Modifier</button>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <h3>Messages</h3>
+            <p>Consultez vos messages et notifications.</p>
+            <button class="btn" onclick="alert('Fonctionnalité en développement')">Voir messages</button>
+        </div>
+    </div>
+
+    <div class="activity-feed">
+        <h3> Activités récentes</h3>
+        <ul class="activity-list">
+            <li>✓ Connexion réussie - [[${#dates.format(#dates.createNow(), 'dd/MM/yyyy HH:mm:ss')}]]</li>
+            <li> Consultation du dashboard utilisateur</li>
+            <li> Dernière connexion : aujourd'hui</li>
+        </ul>
+    </div>
+
+    <div class="profile-info">
+        <h3> Informations du profil</h3>
+        <div class="info-row">
+            <div class="info-label">Nom d'utilisateur :</div>
+            <div class="info-value" th:text="${username}">username</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Email :</div>
+            <div class="info-value" th:text="${username} + '@example.com'">email@example.com</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Rôle :</div>
+            <div class="info-value">Utilisateur standard</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Membre depuis :</div>
+            <div class="info-value">Janvier 2024</div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
